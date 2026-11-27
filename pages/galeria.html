@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3b1e13">
+    <title>Galería · Sabores Globales</title>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+
+    <!-- Marca que JS está disponible: activa las animaciones de animaciones.css -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/galeria.css">
+
+    <!-- Scripts: datos -> utilidades -> menú -> página -> animaciones (siempre al final) -->
+    <script defer src="../js/data/paises.js"></script>
+    <script defer src="../js/data/sitio.js"></script>
+    <script defer src="../js/comun.js"></script>
+    <script defer src="../js/menu.js"></script>
+    <script defer src="../js/galeria.js"></script>
+    <script defer src="../js/animaciones.js"></script>
+</head>
+<body data-raiz="../">
+
+    <!-- Barra de progreso de lectura -->
+    <div class="progreso-barra" aria-hidden="true"></div>
+    <div class="progreso-pct" aria-hidden="true">0 %</div>
+
+    <header class="encabezado" id="encabezado">
+        <a class="logo" href="../index.html" aria-label="Sabores Globales, inicio">
+            <img src="../img/logo.png" alt="">
+            <span>Sabores Globales</span>
+        </a>
+        <nav class="menu" id="menu" aria-label="Principal">
+            <ul>
+                <li style="--i:0"><a href="../index.html#paises">Países</a></li>
+                <li style="--i:1"><a href="galeria.html">Galería</a></li>
+                <li style="--i:2"><a href="../index.html#mesa">Reservar</a></li>
+                <li style="--i:3"><a href="../index.html#sede">Sede</a></li>
+            </ul>
+            <div class="cuenta" data-cuenta style="--i:4">
+                <a class="btn-cuenta" href="login.html">Iniciar sesión</a>
+            </div>
+        </nav>
+        <button class="menu-hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main class="galeria-pagina">
+        <div class="contenedor">
+            <p class="sobretitulo reveal">Galería</p>
+            <h1 class="reveal-grupo"><span class="linea-mask"><span>sabores <em>en imágenes</em></span></span></h1>
+            <p class="reveal" style="--i:2; color:var(--arena)">Toca una foto para verla en grande.</p>
+
+            <div class="mosaico" id="mosaico"></div>
+
+            <!-- Vista previa de la foto del cliente (js/galeria.js) -->
+            <section class="subida-imagen reveal">
+                <h2>¿Quieres compartir tu experiencia?</h2>
+                <p>Sube una foto de tu plato o de tu visita a Sabores Globales.</p>
+                <label class="zona-archivo" id="zona-archivo" for="imagenUsuario">
+                    <strong>Arrastra una imagen aquí</strong> o elige un archivo
+                    <br><input type="file" id="imagenUsuario" accept="image/*">
+                </label>
+                <div class="preview-imagen" id="preview" role="status"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Visor ampliado -->
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+        <button class="v-cerrar" aria-label="Cerrar">&times;</button>
+        <button class="v-ant" aria-label="Foto anterior">←</button>
+        <figure><img alt=""><figcaption></figcaption></figure>
+        <button class="v-sig" aria-label="Foto siguiente">→</button>
+    </div>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <div class="pie-marca" aria-hidden="true">sabores <em>globales</em></div>
+            <div class="pie-fila">
+                <p>© 2025 SABORES GLOBALES. TODOS LOS DERECHOS RESERVADOS.</p>
+                <nav aria-label="Pie de página">
+                    <a href="../index.html">Inicio</a>
+                    <a href="../index.html#paises">Menú</a>
+                    <a href="../index.html#mesa">Reservas</a>
+                    <a href="../index.html#sede">Sede</a>
+                    <a href="#">Política de privacidad</a>
+                    <a href="#">Términos y condiciones</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

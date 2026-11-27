@@ -1,1 +1,9 @@
-.qodo
+# Editor / herramientas
+.qodo/
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+.gitignore

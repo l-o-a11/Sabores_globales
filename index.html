@@ -2,461 +2,382 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1 ">
-    <title>Sabores Globales</title>
-    <link rel="icon" type="logo" href="/img/logo.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sabores Globales: cocina internacional de Colombia, Costa Rica, Italia, Francia, Portugal, España, México, Argentina, Ecuador y Alemania. Reserva tu mesa en Bogotá.">
+    <meta name="theme-color" content="#3b1e13">
+    <title>Sabores Globales · Un viaje culinario por el mundo</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+
+    <!-- Marca que JS está disponible: activa las animaciones de animaciones.css -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/carta.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <!-- Scripts: datos -> utilidades -> menú -> página -> animaciones (siempre al final) -->
+    <script defer src="js/data/paises.js"></script>
+    <script defer src="js/data/sitio.js"></script>
+    <script defer src="js/comun.js"></script>
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/home.js"></script>
+    <script defer src="js/horario.js"></script>
+    <script defer src="js/reservas.js"></script>
+    <script defer src="js/resenas.js"></script>
+    <script defer src="js/animaciones.js"></script>
 </head>
-<body>
-    <header class="encabezado">
-        <div class="logo">
-            <img src="img/logo.png" alt="Logo">
-        </div>
-        <div class="menu-hamburguesa">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
-        <nav class="menu">
+<body data-raiz="">
+
+    <!-- Barra de progreso de lectura -->
+    <div class="progreso-barra" aria-hidden="true"></div>
+    <div class="progreso-pct" aria-hidden="true">0 %</div>
+
+    <header class="encabezado" id="encabezado">
+        <a class="logo" href="#inicio" aria-label="Sabores Globales, inicio">
+            <img src="img/logo.png" alt="">
+            <span>Sabores Globales</span>
+        </a>
+        <nav class="menu" id="menu" aria-label="Principal">
             <ul>
-                <li><a href="#menu">Inicio</a></li>
-                <li><a href="#galeria-imagenes">Galería</a></li>
-                <li><a href="#ubicacion">Cede</a></li>
-                <li><a href="#mesa">Reserva de Mesa</a></li>
-                <li><a href="inicio.html">Iniciar Sesión</a></li>
+                <li style="--i:0"><a href="#paises">Países</a></li>
+                <li style="--i:1"><a href="#galeria-imagenes">Galería</a></li>
+                <li style="--i:2"><a href="#mesa">Reservar</a></li>
+                <li style="--i:3"><a href="#sede">Sede</a></li>
             </ul>
-        </nav>
-    </header>
-    <main class="contenido" id="menu">
-        <section class="presentacion">
-            <div class="texto">
-                <h1>sabores globales</h1>
-                <p>Descubre el sabor que transforma cada bocado en una experiencia única. Explora nuestro menú y déjate tentar por lo mejor de nuestra cocina.</p>
-                <div class="paises-menu">
-                    <h2>los países que acompañan este menú son</h2>
-                    <div class="paises-grid">
-                        <button class="pais" data-pais="colombia" onclick="mostrarModal('ventana1')"><a href="colombia.html">COLOMBIA</button></a>
-                        <button class="pais" data-pais="costa-rica" onclick="mostrarModal('entana2')"><a href="costa-rica.html">COSTA RICA</button></a>
-                        <button class="pais" data-pais="italia"onclick="mostrarModal('ventana3')"><a href="italia.html">ITALIA</button></a>
-                        <button class="pais" data-pais="francia"onclick="mostrarModal('ventana4')"><a href="francia.html">FRANCIA</button></a>
-                        <button class="pais" data-pais="portugal"onclick="mostrarModal('ventana5')"><a href="portugal.html">PORTUGAL</button></a>
-                        <button class="pais" data-pais="españa"onclick="mostrarModal('ventana6')"><a href="españa.html">ESPAÑA</button></a>
-                        <button class="pais" data-pais="mexico"onclick="mostrarModal('ventana7')"><a href="mexico.html">MÉXICO</button></a>
-                        <button class="pais" data-pais="argentina"onclick="mostrarModal('ventana8')"><a href="argentina.html">ARGENTINA</button></a>
-                        <button class="pais" data-pais="ecuador"onclick="mostrarModal('ventana9')"><a href="ecuador.html">ECUADOR</button></a>
-                        <button class="pais" data-pais="alemania"onclick="mostrarModal('ventana10')"><a href="alemania.html">ALEMANIA</button></a>
-                    </div>
-                    
-                </div>
-           
+            <div class="cuenta" data-cuenta style="--i:4">
+                <a class="btn-cuenta" href="pages/login.html">Iniciar sesión</a>
             </div>
-            <div class="right-background"></div> <!-- Nuevo div para la imagen de fondo -->
-            <div class="right-background">
-                <video autoplay loop muted playsinline>
-                    <source src="img/invideo-ai-1080 Sabores Globales_ Un Viaje Culinario por 2025-03-31.mp4" type="video/mp4">
-                    Tu navegador no soporta videos.
-                </video>
+        </nav>
+        <button class="menu-hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- ===== 1. HERO ===== -->
+        <section class="hero" id="inicio">
+            <!-- El video solo se carga en pantallas grandes (js/home.js) -->
+            <video class="hero-video" muted loop playsinline preload="none"
+                   data-src="img/invideo-ai-1080 Sabores Globales_ Un Viaje Culinario por 2025-03-31.mp4"
+                   aria-hidden="true"></video>
+            <div class="hero-velo"></div>
+
+            <div class="hero-arcos" aria-hidden="true">
+                <div class="arco arco-1 img-reveal" data-parallax="0.06"><img src="img/pizza.jpg" alt=""></div>
+                <div class="arco arco-2 img-reveal" data-parallax="0.12" style="--i:2"><img src="img/comida6.jpg" alt=""></div>
+            </div>
+
+            <div class="contenedor">
+                <div class="hero-contenido">
+                    <p class="sobretitulo reveal">Cocina internacional · Bogotá</p>
+                    <h1 class="titulo-hero reveal-grupo">
+                        <span class="linea-mask"><span>sabores</span></span>
+                        <span class="linea-mask" style="--i:1"><span><em>globales</em></span></span>
+                    </h1>
+                    <p class="hero-texto reveal" style="--i:3">Descubre el sabor que transforma cada bocado en una experiencia única. Explora nuestro menú y déjate tentar por lo mejor de nuestra cocina.</p>
+                    <div class="hero-acciones reveal" style="--i:4">
+                        <a class="btn btn-primario" href="#mesa">Reservar mesa</a>
+                        <a class="btn btn-fantasma" href="#paises">Explorar el menú</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-cue" aria-hidden="true">Sigue bajando</div>
+        </section>
+
+        <!-- ===== 2. MARQUESINA DE PAÍSES (la llena js/home.js) ===== -->
+        <div class="franja-paises" aria-hidden="true">
+            <div class="marquesina" id="franja-paises"></div>
+        </div>
+
+        <!-- ===== 3. EXPLORADOR DEL MENÚ ===== -->
+        <section class="seccion" id="paises">
+            <div class="contenedor">
+                <div class="seccion-cabecera reveal">
+                    <p class="sobretitulo">Elige tu destino</p>
+                    <h2>Diez cocinas. <em>Una sola mesa.</em></h2>
+                </div>
+
+                <div class="reveal">
+                    <div class="tabs" id="tabs-paises" role="tablist" aria-label="Países"></div>
+
+                    <div id="panel-pais" role="tabpanel" aria-live="polite">
+                        <div class="panel-cabecera">
+                            <h3 id="panel-titulo"></h3>
+                            <a class="link-flecha" id="panel-enlace" href="#">Ver menú completo <span>→</span></a>
+                        </div>
+                        <div class="chips" id="chips" aria-label="Categorías"></div>
+                        <div class="grid-platos" id="grid-platos"></div>
+                    </div>
+
+                    <p style="margin-top:34px">
+                        <button class="btn btn-fantasma" type="button" id="btn-descargar">Descargar menú completo (.txt)</button>
+                    </p>
+                </div>
             </div>
         </section>
+
+        <!-- ===== 4. CIFRAS ===== -->
+        <section class="cifras">
+            <div class="contenedor cifras-grid">
+                <div class="cifra reveal"><strong id="cifra-paises">0</strong><span>Países</span></div>
+                <div class="cifra reveal" style="--i:1"><strong id="cifra-platos">0</strong><span>Platos y bebidas</span></div>
+                <div class="cifra reveal" style="--i:2"><strong id="cifra-dias">0</strong><span>Noches a la semana</span></div>
+                <div class="cifra reveal" style="--i:3"><strong id="cifra-puntaje" data-decimales="1">0</strong><span>Valoración del plato estrella</span></div>
+            </div>
+        </section>
+
+        <!-- ===== 5. OBJETIVO ===== -->
+        <section class="seccion" id="objetivo">
+            <div class="contenedor objetivo-grid">
+                <div>
+                    <p class="sobretitulo reveal">Conoce nuestra meta</p>
+                    <div class="objetivo-texto texto-palabras">
+                        <p>Desarrollar una propuesta gastronómica innovadora que combine los sabores más representativos de distintas culturas culinarias, utilizando ingredientes auténticos y técnicas tradicionales de cada región. Nuestro objetivo es ofrecer a los comensales una experiencia sensorial única, donde cada plato cuente una historia y transporte a los clientes a diferentes rincones del mundo a través del sabor, el aroma y la presentación.</p>
+                        <p>Buscamos fomentar la apreciación de la diversidad culinaria global, creando un menú dinámico que equilibre tradición y creatividad. Nos comprometemos a trabajar con ingredientes frescos y de alta calidad, priorizando la sostenibilidad y la autenticidad en cada preparación.</p>
+                    </div>
+                </div>
+                <div class="objetivo-foto">
+                    <div class="arco img-reveal" data-parallax="0.05"><img src="img/chef.jpg" alt="Nuestra chef cocinando"></div>
+                    <div class="sello" aria-hidden="true">auténtico<br>& fresco</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 6. PLATO ESTRELLA ===== -->
+        <section class="seccion estrella-seccion" id="seccion-menu">
+            <div class="contenedor estrella-grid">
+                <div class="estrella-foto reveal" data-parallax="0.04">
+                    <img id="estrella-img" src="" alt="">
+                </div>
+                <div class="estrella-texto">
+                    <p class="sobretitulo reveal" style="color:var(--crema)">Plato estrella</p>
+                    <div class="estrella-insignia reveal" style="--i:1">
+                        <span class="estrella">⭐</span><span id="estrella-puntaje"></span>
+                    </div>
+                    <h2 id="estrella-titulo" class="reveal" style="--i:2"></h2>
+                    <div id="estrella-texto" class="reveal" style="--i:3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 7. PLATOS DEL DÍA ===== -->
+        <section class="seccion" id="seccion-menus">
+            <div class="contenedor">
+                <div class="seccion-cabecera reveal">
+                    <p class="sobretitulo">Para tu paladar hoy</p>
+                    <h2>Platos <em>del día</em></h2>
+                </div>
+                <!-- Las tarjetas las crea js/home.js desde data/sitio.js -->
+                <div class="dia-grid" id="platos-dia"></div>
+            </div>
+        </section>
+
+        <!-- Ventana modal única, reutilizada por las tarjetas de arriba -->
+        <div id="modal-plato" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <div class="modal-contenido">
+                <button class="cerrar" aria-label="Cerrar">&times;</button>
+                <img alt="">
+                <div>
+                    <p class="modal-tipo"></p>
+                    <h3 class="modal-header" id="modal-titulo"></h3>
+                    <p class="modal-descripcion"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 8. GALERÍA ===== -->
+        <section class="seccion galeria-inicio" id="galeria-imagenes">
+            <div class="contenedor">
+                <div class="seccion-cabecera reveal">
+                    <p class="sobretitulo">Galería</p>
+                    <h2>Así se ve <em>un viaje</em> a la mesa</h2>
+                </div>
+            </div>
+            <div class="galeria-filas" aria-label="Fotos de nuestros platos">
+                <div class="marquesina" id="galeria-fila-1" style="--vel:55s"></div>
+                <div class="marquesina inversa" id="galeria-fila-2" style="--vel:65s"></div>
+            </div>
+            <p class="galeria-cta reveal">
+                <a class="btn btn-primario" href="pages/galeria.html">Ver galería completa</a>
+            </p>
+        </section>
+
+        <!-- ===== 9. RESERVA DE MESA ===== -->
+        <section class="seccion" id="mesa" style="padding-top:0">
+            <div class="contenedor reserva-grid">
+                <div class="reserva-lado">
+                    <p class="sobretitulo reveal">Reservas</p>
+                    <h2 class="titulo-seccion reveal" style="--i:1">Tu mesa <em>te espera</em></h2>
+                    <p class="reveal" style="--i:2">Elige el día y verás los turnos disponibles. Al terminar podrás confirmar tu reserva por WhatsApp.</p>
+                    <div class="arco img-reveal"><img src="img/reservacion.jpg" alt="Mesa con platos para compartir"></div>
+                </div>
+
+                <div class="reveal" style="--i:2">
+                    <div class="formulario" id="caja-reserva">
+                        <form id="form-reserva" novalidate>
+                            <h3>Reservar una mesa</h3>
+                            <div class="campos">
+                                <div class="campo ancho">
+                                    <label for="r-nombre">Nombre</label>
+                                    <input id="r-nombre" name="nombre" type="text" autocomplete="name" placeholder="¿A nombre de quién?">
+                                    <span class="error-campo" role="alert"></span>
+                                </div>
+                                <div class="campo ancho">
+                                    <label for="r-telefono">Teléfono</label>
+                                    <input id="r-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+57 300 000 0000">
+                                    <span class="error-campo" role="alert"></span>
+                                </div>
+                                <div class="campo">
+                                    <label for="r-personas">Nº de personas</label>
+                                    <select id="r-personas" name="personas">
+                                        <option value="" disabled selected>Elige</option>
+                                        <option>1</option><option>2</option><option>3</option><option>4</option>
+                                        <option>5</option><option>6</option><option>7</option><option>8</option>
+                                    </select>
+                                    <span class="error-campo" role="alert"></span>
+                                </div>
+                                <div class="campo">
+                                    <label for="r-fecha">Fecha</label>
+                                    <input id="r-fecha" name="fecha" type="date">
+                                    <span class="error-campo" role="alert"></span>
+                                </div>
+                                <div class="campo ancho">
+                                    <label for="r-hora">Hora</label>
+                                    <select id="r-hora" name="hora"></select>
+                                    <span class="error-campo" role="alert"></span>
+                                </div>
+                                <div class="campo ancho">
+                                    <label for="r-nota">Nota (opcional)</label>
+                                    <textarea id="r-nota" name="nota" rows="2" maxlength="200" placeholder="Cumpleaños, alergias, mesa tranquila…"></textarea>
+                                    <span class="error-campo"></span>
+                                </div>
+                            </div>
+                            <button class="btn btn-oscuro" type="submit">Reservar una mesa</button>
+                        </form>
+                        <div class="mis-reservas" id="mis-reservas" hidden></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 10. SEDE Y HORARIO ===== -->
+        <section class="seccion" id="sede" style="padding-top:0">
+            <div class="contenedor">
+                <div class="seccion-cabecera reveal">
+                    <p class="sobretitulo">Visítanos</p>
+                    <h2>Nuestra <em>sede</em></h2>
+                </div>
+                <div class="sede-grid">
+                    <div class="tarjeta-oscura reveal">
+                        <img class="sede-foto" src="img/ubicacion.jpg" alt="Salón del restaurante">
+                        <h3>Sede principal</h3>
+                        <ul class="datos-sede">
+                            <li><small>Dirección</small>
+                                <a id="enlace-mapa" target="_blank" rel="noopener" href="#">Calle 123 #45-67, Barrio Central, Bogotá, Colombia</a></li>
+                            <li><small>Teléfono / WhatsApp</small>
+                                <a id="enlace-telefono" href="#">+57 310 123 4567</a></li>
+                            <li><small>Redes</small>
+                                <a id="enlace-facebook" target="_blank" rel="noopener" href="#">Facebook</a> ·
+                                <a id="enlace-instagram" target="_blank" rel="noopener" href="#">Instagram</a></li>
+                        </ul>
+                        <p class="nota-sede" id="nota-parqueadero"></p>
+                    </div>
+                    <div class="tarjeta-oscura reveal" style="--i:1">
+                        <h3>Horario de apertura</h3>
+                        <p class="estado-local" id="estado-local" role="status"></p>
+                        <ul class="tabla-horario" id="tabla-horario"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 11. RESEÑAS ===== -->
+        <section class="seccion" id="resenas" style="padding-top:0">
+            <div class="contenedor">
+                <div class="seccion-cabecera reveal">
+                    <p class="sobretitulo">Ayúdanos a mejorar</p>
+                    <div class="resenas-cabecera">
+                        <h2>Lo que dicen <em>nuestros clientes</em></h2>
+                        <div class="resumen-puntaje">
+                            <strong id="resenas-promedio">0.0</strong>
+                            <div><div class="estrellas" id="resenas-estrellas"></div><small id="resenas-cantidad"></small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resenas-grid" id="resenas-grid"></div>
+                <p class="resenas-mas"><button class="btn btn-fantasma" type="button" id="btn-mas-resenas">Ver más comentarios</button></p>
+
+                <div class="formulario formulario-resena reveal">
+                    <form id="form-resena" novalidate>
+                        <h3>Danos tu reseña</h3>
+                        <div class="campos">
+                            <div class="campo">
+                                <label for="s-nombre">Nombre</label>
+                                <input id="s-nombre" name="nombre" type="text" autocomplete="name">
+                            </div>
+                            <div class="campo">
+                                <label id="s-estrellas-etiqueta">Tu puntaje</label>
+                                <div class="estrellas-input" role="radiogroup" aria-labelledby="s-estrellas-etiqueta">
+                                    <input type="radio" id="e5" name="estrellas" value="5"><label for="e5" title="5 estrellas">★</label>
+                                    <input type="radio" id="e4" name="estrellas" value="4"><label for="e4" title="4 estrellas">★</label>
+                                    <input type="radio" id="e3" name="estrellas" value="3"><label for="e3" title="3 estrellas">★</label>
+                                    <input type="radio" id="e2" name="estrellas" value="2"><label for="e2" title="2 estrellas">★</label>
+                                    <input type="radio" id="e1" name="estrellas" value="1"><label for="e1" title="1 estrella">★</label>
+                                </div>
+                            </div>
+                            <div class="campo ancho">
+                                <label for="s-texto">Tu experiencia</label>
+                                <textarea id="s-texto" name="texto" rows="3" maxlength="400" placeholder="Cuéntanos qué te pareció…"></textarea>
+                            </div>
+                        </div>
+                        <button class="btn btn-oscuro" type="submit">Agregar reseña</button>
+                        <p class="aviso-form" id="aviso-resena" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
     </main>
-    <footer class="pie-pagina">
-        <p>sabores globales</p>
-        <nav>
-            <a href="#horario">horario</a>
-            <a href="#menu-completo">carta</a>
-            <a href="#resenas">críticas</a>
-        </nav>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <div class="pie-marca" aria-hidden="true">sabores <em>globales</em></div>
+            <div class="pie-fila">
+                <p>© 2025 SABORES GLOBALES. TODOS LOS DERECHOS RESERVADOS.</p>
+                <nav aria-label="Pie de página">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#paises">Menú</a>
+                    <a href="#mesa">Reservas</a>
+                    <a href="#sede">Sede</a>
+                    <a href="#">Política de privacidad</a>
+                    <a href="#">Términos y condiciones</a>
+                </nav>
+            </div>
+        </div>
     </footer>
-    <section class="seccion-info">
-        <div class="info-box1">
-            <div class="contenido-original">
-                <h2>Recomendacion</h2>
-                <p>Conoce nuestras recetas más populares</p>
-            </div>
-            <div class="contenido-hover">
-                <h2>Recomendacion</h2>
-                <button class="btn-ir" > <a href="#seccion-menu">Mas información</button></a>
-            </div>
-        </div>
-        <div class="info-box2">
-            <div class="contenido-original">
-                <h2>Menú</h2>
-                <p>Menú completo con precios y fotos</p>
-            </div>
-            <div class="contenido-hover">
-                <h2>Menú</h2>
-                <button class="btn-ir"> <a href="#menu-completo">Mas información</button></a>
-            </div>
-        </div>
-        <div class="info-box3">
-            <div class="contenido-original">
-                <h2>Platos del dia</h2>
-                <p> Conoce nuestra recomendacion para tu paladar hoy</p>
-                
-            </div>
-            <div class="contenido-hover">
-                <h2>Saber mas?</h2>
-                <button class="btn-ir"><a href="#seccion-menus">Vamos!</button></a>
-            </div>
-        </div>
-        
-        <div class="info-box4" id="ubicacion">
-            
-                <h2>Dirección de cede principal</h2>
-                <p>Sabores Globales, Calle 123 #45-67, Barrio Central, Bogotá, Colombia</p>
-                <img class="ubicacion" src="img/ubicacion.png" alt="telefono">
-                
-        </div>
-        <div class="info-box5">
-            <div class="contenido-original">
-            <h2>Reservas</h2>
-            <p>Reserve ahora una mesa para sabores globales</p>
-            <img class="reserva" src="img/reservas.png" alt="telefono">
-                
-            </div>
-            <div class="contenido-hover">
-                <h2>Reservas</h2>
-                <button class="btn-ir"><a href="#mesa">Mas información</button></a>
-            </div>
-        </div>
-    </section>
-</main>
-<div class="linea" ></div>
-<section id="objetivo">
-    <div class="contenedor-objetivo">
-        <div class="texto-objetivo">
-            <h2 class="titulo-objetivo">Conoce nuestra meta</h2>
-            <p class="descripcion-objetivo">
-                Desarrollar una propuesta gastronómica innovadora que combine los sabores más representativos de distintas culturas culinarias, utilizando ingredientes auténticos y técnicas tradicionales de cada región. Nuestro objetivo es ofrecer a los comensales una experiencia sensorial única, donde cada plato cuente una historia y transporte a los clientes a diferentes rincones del mundo a través del sabor, el aroma y la presentación. </p>
-        
-            <!-- Checkbox oculto -->
-            <input type="checkbox" id="toggle-texto" class="toggle-texto">
-            
-            <!-- Texto adicional que se ocultará por defecto -->
-            <p class="texto-adicional">
-                Buscamos fomentar la apreciación de la diversidad culinaria global, creando un menú dinámico que equilibre tradición y creatividad, con opciones que sorprendan y deleiten a cada paladar. Además, nos comprometemos a trabajar con ingredientes frescos y de alta calidad, priorizando la sostenibilidad y la autenticidad en cada preparación, para garantizar una experiencia gastronómica memorable y culturalmente enriquecedora. </p>
-        
-            <!-- Etiqueta que actúa como botón -->
-            <label for="toggle-texto" class="boton-objetivo">LEER MÁS</label>
-        </div>
-        <div class="imagenes-objetivo">
-            <div class="grupo-fotos">
-                <img class="imagen-objetivo" src="img/chef.jpg" alt="Chef cocinando" >
-            </div>
-        </div>
-    </div>
-</section>
-<div class="linea" ></div>
-<section id="seccion-menu">
-    <h2 class="titulo-menu">Plato estrella</h2>
-    <div class="contenedor-menu">
-        
-        <div class="contenido-menu">
-            
-            <div class="valoracion-menu">
-                <img src="img/pizza.jpg" alt="Plato de comida" class="imagen-menu">
-                <div class="calificacion-menu">
-                    <span class="estrella">⭐</span>
-                    <span class="puntaje">4.2 / 5</span>
-                    <p class="resenas">SEGÚN <span class="numero-resenas">5984</span> <a href="#" class="link-resenas">EVALUACIONES</a></p>
-                </div>
-            </div>
-            <div class="descripcion-menu">
-                <p>
-                    una explosión de ingredientes seleccionados de cada rincón del mundo. Comenzamos con una base crujiente y dorada al horno de piedra, untada con nuestra salsa de tomate casera, enriquecida con especias mediterráneas.
 
-Luego, añadimos una mezcla de quesos artesanales: el cremoso mozzarella italiano, el intenso gouda holandés y un toque de feta griego para un equilibrio perfecto. Sobre esta base irresistible, colocamos finas lonjas de jamón serrano español, champiñones portobello y un toque de aceitunas negras kalamata, que aportan una nota sutilmente salada.  </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-</section>
-<div class="linea" ></div>
-<section id="seccion-menus">
-    <h2 class="titulo-menu">Platos del dia</h2>
-    <div class="contenedor-menu">
-        
-        <div class="contenido-menus">
-            
-            <div class="valoracion-menu">
-                <img src="img/Soupe à l’Oignon.jpg" alt="Plato de comida" class="imagen-menu" onclick="mostrarModal('modal1')">
-                <div class="calificacion-menus">
-                    <span class="estrella">⭐</span>
-                    <span class="puntaje">4.0/5</span>
-                    <p class="resenas">Entrada</p>
-                </div>
-            </div>
-
-            <!-- Modal Entrada -->
-            <div id="modal1" class="modal">
-                <div class="modal-contenido">
-                    <span class="cerrar" onclick="cerrarModal('modal1')">&times;</span>
-                    <h3 class="modal-header">Soupe à l’Oignon</h3>
-                    <img src="img/Soupe à l’Oignon.jpg" alt="Plato">
-                    <div class="modal-texto">
-                    <p>Entrada</p>
-                    <p>Sopa de cebolla caramelizada con caldo de res y vino blanco, gratinada con queso gruyère y pan tostado.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Plato Principal -->
-            <div class="valoracion-menu">
-                <img src="img/Boeuf Bourguignon.jpg" alt="Plato de comida" class="imagen-menu" onclick="mostrarModal('modal2')">
-                <div class="calificacion-menus">
-                    <span class="estrella">⭐</span>
-                    <span class="puntaje">4.2/5</span>
-                    <p class="resenas">Plato Principal</p>
-                </div>
-            </div>
-
-            <!-- Modal Plato Principal -->
-            <div id="modal2" class="modal">
-                <div class="modal-contenido">
-                    <span class="cerrar" onclick="cerrarModal('modal2')">&times;</span>
-                    <h3 class="modal-header">Boeuf Bourguignon</h3>
-                    <img src="img/Boeuf Bourguignon.jpg" alt="Plato">
-                    <div class="modal-texto">
-                    <p>Plato Principal</p>
-                    <p>Guiso de carne de res cocida lentamente en vino tinto de Borgoña con champiñones, zanahorias y cebollitas perla.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Postre -->
-            <div class="valoracion-menu">
-                <img src="img/Crème Brûlée.jpg" alt="Plato de comida" class="imagen-menu" onclick="mostrarModal('modal3')">
-                <div class="calificacion-menus">
-                    <span class="estrella">⭐</span>
-                    <span class="puntaje">4.2/5</span>
-                    <p class="resenas">Postre</p>
-                </div>
-            </div>
-
-            <!-- Modal Postre -->
-            <div id="modal3" class="modal">
-                <div class="modal-contenido">
-                    <span class="cerrar" onclick="cerrarModal('modal3')">&times;</span>
-                    <h3 class="modal-header" >Crème Brûlée</h3>
-                    <img src="img/Crème Brûlée.jpg" alt="Plato">
-                    <div class="modal-texto">
-                    <p>Postre</p>
-                    <p>Crema de vainilla horneada con una costra de azúcar caramelizada en la parte superior.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bebida -->
-            <div class="valoracion-menu">
-                <img src="img/Kir Royal.jpg" alt="Plato de comida" class="imagen-menu" onclick="mostrarModal('modal4')">
-                <div class="calificacion-menus">
-                    <span class="estrella">⭐</span>
-                    <span class="puntaje">4.4/5</span>
-                    <p class="resenas">Bebida</p>
-                </div>
-            </div>
-
-            <!-- Modal Bebida -->
-            <div id="modal4" class="modal">
-                <div class="modal-contenido">
-                    <span class="cerrar" onclick="cerrarModal('modal4')">&times;</span>
-                    <h3 class="modal-header">Kir Royal</h3>
-                    <img src="img/Kir Royal.jpg" alt="Plato">
-                    <div class="modal-texto">
-                    <p>Bebida</p>
-                    <p> Un cóctel elegante hecho con champán y licor de cassis (grosella negra).</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<div class="contenedor-principal">
-    <!-- Aside de información -->
-    <aside id="aside-informacion">
-        <div class="contenedor-aside">
-            <div class="logo-aside">
-                <img src="img/logo-completo.png" alt="Sabores Globales">
-            </div>
-            <ul class="info-aside">
-                <li><a href="https://wa.me/573101234567">Enviar un mensaje:</a></li>
-                <li><a href="tel:+573101234567">+57 310 123 4567</a></li>
-                <hr>
-                <li><a href="#menu">Sabores Globales</a></li>
-                <hr>
-                <li><a href="#">Sede Principal:</a></li>
-                <li><a href="https://maps.google.com/?q=Calle+123+%2345-67,+Barrio+Central,+Bogotá">
-                    Calle 123 #45-67, Barrio Central, Bogotá, Colombia
-                </a></li>
-                <hr>
-                <li><a href="https://facebook.com/saboresglobales">Facebook</a></li>
-                <hr>
-                <li><a href="https://instagram.com/saboresglobales">Instagram</a></li>
-                <hr>
-                
-                
-            </ul>
-            <div class="linea-menu" id="horario"></div>
-            <ul class="horario-aside">
-                <li><p>Lunes</p> <p> 7:00pm - 11:00 pm</p></li>
-                <li><p>Martes</p> <p> 7:00pm - 11:00 pm</p></li>
-                <li class="extra-horario"><p>Miércoles</p><p>7:00pm - 11:00 pm</p></li>
-                <li class="extra-horario"><p>Jueves</p><p>7:00pm - 11:00 pm</p></li>
-                <li class="extra-horario"><p>Viernes</p><p>7:00pm - 11:00 pm</p></li>
-                <li class="extra-horario"><p>Sábado</p><p>8:00pm - 11:00 pm</p></li>
-                <li class="extra-horario"><p>Domingo</p><p>8:00pm - 12:00 pm</p></li>
-            </ul>
-            <button class="btn-mas-horario" onclick="toggleHorario()">Horario de apertura</button>
-            <p id="texto-menu-aside">También contamos con plazas de aparcamiento para tu comodidad en nuestra cede principal. El estacionamiento más cercano es Parqueadero La Clarita, ubicado a 183 metros de Sabores Globales.</p>
-</div>
-</aside>
-    </aside>
-
-    <!-- Sección de imágenes -->
-    <div class="contenido-derecha">
-        <h2>Imágenes</h2>
-        <section id="galeria-imagenes">
-            <div class="grid-imagenes">
-                <img src="img/comida 1.jpg" alt="Platillo 1">
-                <img src="img/comida2.jpg" alt="Platillo 2">
-                <img src="img/comida3.jpg" alt="Platillo 3">
-                <img src="img/comida4.jpg" alt="Platillo 4">
-                <img src="img/comida5.jpg" alt="Platillo 5">
-                <img src="img/comida6.jpg" alt="Platillo 6">
-                <a href="galeria.html"><button class="btn-mas-imagenes" >Ver más imágenes </button></a>
-     
-            </div>
-              </section>
-              <div class="horario-linea" id="mesa"></div>
-        <!-- Horario de apertura (ubicado abajo) -->
-        <div class="reserva-mesa">
-            <div class="separador">
-                <select class="campo-reserva">
-                    <option>Nº DE PERSONAS</option>
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5+</option>
-                </select>
-                
-                <!-- Campo de fecha en lugar de un select -->
-                <input type="date" class="campo-reserva" id="fecha-reserva">
-        
-                <select class="campo-reserva">
-                    <option>HORA</option>
-                    <option>7:00 PM</option>
-                    <option>8:00 PM</option>
-                    <option>9:00 PM</option>
-                    <option>10:00 PM</option>
-                    <option>11:00 PM</option>
-                    <option>12:00 PM</option>
-                </select>
-            </div>
-            <button class="btn-reserva">RESERVAR UNA MESA</button>
-            <img src="img/cubiertos.png" alt="Cubiertos" class="icono-reserva">
-        </div>
-        
-    </div>
-</div>
-<section id="resenas">
-    <h2 class="titulo-mensajes">ayudanos a mejorar</h2>
-    <div class="contenedor-resenas">
-        <div class="resena">
-            <p><strong>Lo que le gusta a <b>لويسا فريد</b> de Sabores Globales:</strong></p>
-            <p>
-                La comida es increíble, con sabores auténticos de distintas partes del mundo. A los amantes de la gastronomía
-                internacional les encantará la variedad de platillos y la calidad de los ingredientes. Para mí, lo mejor es
-                el ramen japonés y el curry tailandés, ¡simplemente espectaculares! 
-            </p>
-        </div>
-        <div class="resena">
-            <p><strong>Lo que le gusta a <b>Berry Kuphal</b> de Sabores Globales:</strong></p>
-            <p>
-                El restaurante ofrece una gran variedad de platillos de diferentes países, y la mayoría están muy bien
-                preparados. El ambiente es agradable, el servicio es rápido y los precios son razonables. Sin embargo,
-                esperaba un poco más de autenticidad en algunos sabores. 
-            </p>
-        </div>
-        <div class="form-resena">
-            <input type="text" placeholder="DANOS TU RESEÑA">
-            <button class="btn-agregar">AGREGAR</button>
-        </div>
-    </div>
-</section>
-<section class="comentarios">
-    <div class="barra-roja"></div>
-    <div class="comentario">
-        <img src="img/persona1.jpg" alt="Foto de Luca" class="avatar">
-        <div class="contenido-comentario">
-            <h3>luca</h3>
-            <div class="estrellas">★★★★★</div>
-            <p>¡Una experiencia gastronómica increíble! Visitar Sabores Globales fue una de las mejores decisiones que he tomado. La variedad de platos internacionales es impresionante, cada uno con sabores auténticos y bien preparados...</p>
-        </div>
-    </div>
-    <div class="comentario">
-        <img src="img/persona2.jpg" alt="Foto de Emma" class="avatar">
-        <div class="contenido-comentario">
-            <h3>emma</h3>
-            <div class="estrellas">★★★★☆</div>
-            <p>¡Una experiencia gastronómica increíble! Visitar Sabores Globales fue una de las mejores decisiones que he tomado. La variedad de platos internacionales es impresionante, cada uno con sabores auténticos y bien preparados.</p>
-        </div>
-    </div>
-    <div class="comentario">
-        <img src="img/persona3.jpg" alt="Foto de Patricia" class="avatar">
-        <div class="contenido-comentario">
-            <h3>patricia</h3>
-            <div class="estrellas">★★★★☆</div>
-            <p>¡Una experiencia gastronómica increíble! Visitar Sabores Globales fue una de las mejores decisiones que he tomado. La variedad de platos internacionales es impresionante, cada uno con sabores auténticos y bien preparados.</p>
-        </div>
-    </div>
-    <button class="btn-comentarios">MAS COMENTARIOS</button>
-</section>
-
-<div class="linea-final"></div>
-<section class="menu-completo" id="menu-completo">
-   <div class="menuss"> <h1>menú completo</h1>
-    <button class="btn-descargar">DESCARGAR MENU</button>
-   </div>
-    <div class="menu-card">
-        <h2 class="categoria">platos de Colombia</h2>
-        <ul class="lista-platos">
-            <li><img src="img/bandeja.jpg" alt="Bandeja Paisa"> bandeja paisa</li>
-            <li><img src="img/ajiaco.jpg" alt="Ajiaco"> ajiaco</li>
-            <li><img src="img/sancicho.jpg" alt="Sancocho"> sancocho</li>
-            <li><img src="img/samales.jpg" alt="Tamales"> tamales</li>
-            <li><img src="img/lechona.jpg" alt="Lechona Tolimense"> lechona tolimense</li>
-        </ul>
-
-        <h2 class="categoria">acompañamientos de Colombia</h2>
-        <ul class="lista-platos">
-            <li><img src="img/patacones.jpg" alt="Patacones"> patacones</li>
-            <li><img src="img/empanada.jpg" alt="Empanadas Colombianas"> empanadas colombianas</li>
-            <li><img src="img/buñuelos.jpg" alt="Buñuelos"> buñuelos</li>
-        </ul>
-
-        <button class="btn-menu">MENU COMPLETO</button>
-
-        <img src="img/ollas.png" class="icono-sartenes" alt="Icono de sartenes">
-        <img src="img/gorro.png" class="icono-chef" alt="Gorro de chef">
-    </div>
-</section>
-<div id="linea-pais"></div>
-<section class="mas-informacion">
-
-    <footer class="footer">
-        <p>© 2025 SABORES GLOBALES. TODOS LOS DERECHOS RESERVADOS.</p>
-        <nav>
-            <a href="index.html">INICIO</a>
-            <a href="#">POLÍTICA DE PRIVACIDAD</a>
-            <a href="#">TÉRMINOS Y CONDICIONES</a>
-        </nav>
-    </footer>
-</section>
+    <script>
+        // Enlaces de contacto: salen de data/sitio.js (un solo lugar para cambiarlos)
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("enlace-mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITIO.direccion);
+            document.getElementById("enlace-mapa").textContent = SITIO.direccion;
+            const tel = document.getElementById("enlace-telefono");
+            tel.href = "https://wa.me/" + SITIO.telefono;
+            tel.textContent = SITIO.telefonoVisible;
+            document.getElementById("enlace-facebook").href = SITIO.facebook;
+            document.getElementById("enlace-instagram").href = SITIO.instagram;
+            document.getElementById("nota-parqueadero").textContent = SITIO.parqueadero;
+        });
+    </script>
 </body>
 </html>
-<script src="js/strin.js"></script>

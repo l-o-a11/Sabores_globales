@@ -1,0 +1,165 @@
+/* =====================================================================
+   animaciones.css — Efectos de movimiento
+   Inspirados en rüpal.de: aparición al hacer scroll, textos que suben
+   por líneas, marquesinas infinitas, imágenes que se "destapan",
+   y indicador de scroll.
+   Las animaciones que dependen de JS solo se activan si la clase .js
+   está en <html> (así, sin JavaScript, todo se ve igual).
+   ===================================================================== */
+
+/* --- Aparición al entrar en pantalla (.reveal) ------------------------
+   Se puede escalonar con style="--i: 2" (cada paso suma 90 ms). */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- Títulos que suben línea por línea ---------------------------------
+   <h1><span class="linea-mask"><span>texto</span></span></h1> */
+.linea-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+}
+
+.linea-mask > span {
+    display: block;
+}
+
+.js .linea-mask > span {
+    transform: translateY(115%);
+    transition: transform 1.1s var(--ease);
+    transition-delay: calc(var(--i, 0) * 120ms + 150ms);
+}
+
+.js .visible .linea-mask > span,
+.js .linea-mask.visible > span {
+    transform: none;
+}
+
+/* --- Imagen que se "destapa" de abajo hacia arriba ---------------------------
+   El recorte (clip-path) va en la <img> y no en el contenedor: así el
+   IntersectionObserver sí detecta el contenedor y le agrega .visible. */
+.js .img-reveal {
+    background: var(--cafe-oscuro);
+}
+
+.js .img-reveal img {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.25);
+    transition: clip-path 1.3s var(--ease), transform 1.6s var(--ease);
+    transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.js .img-reveal.visible img {
+    clip-path: inset(0);
+    transform: scale(1);
+}
+
+/* --- Marquesina infinita -------------------------------------------------
+   El JS duplica la pista; al desplazarse -100% el bucle es continuo. */
+.marquesina {
+    --vel: 45s;
+    --separacion: 48px;
+    display: flex;
+    overflow: hidden;
+}
+
+.marquesina-pista {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--separacion);
+    padding-right: var(--separacion);
+    animation: marquesina var(--vel) linear infinite;
+}
+
+.marquesina.inversa .marquesina-pista {
+    animation-direction: reverse;
+}
+
+.marquesina:hover .marquesina-pista {
+    animation-play-state: paused;
+}
+
+@keyframes marquesina {
+    to { transform: translateX(-100%); }
+}
+
+/* --- Indicador "Sigue bajando" ------------------------------------------- */
+.scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.scroll-cue::after {
+    content: "";
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(var(--texto), transparent);
+    transform-origin: top;
+    animation: bajar 2.2s var(--ease) infinite;
+}
+
+@keyframes bajar {
+    0%   { transform: scaleY(0); opacity: 1; }
+    60%  { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* --- Palabras que se encienden al hacer scroll (.texto-palabras) ---------- */
+.palabra {
+    opacity: 0.18;
+    transition: opacity 0.35s;
+}
+
+.palabra.encendida {
+    opacity: 1;
+}
+
+/* --- Accesibilidad: sin movimiento si el usuario lo pide ------------------ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .marquesina {
+        overflow-x: auto;
+    }
+}
+
+/* --- Entrada de elementos creados por JS (tarjetas, reseñas...) ------------ */
+.entra {
+    animation: entra 0.7s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes entra {
+    from { opacity: 0; transform: translateY(26px); }
+}
+
+/* Aparece creciendo desde el centro (checks, vistas previas) */
+@keyframes aparecer {
+    from { transform: scale(0); }
+}

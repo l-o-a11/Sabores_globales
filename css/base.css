@@ -1,0 +1,281 @@
+/* =====================================================================
+   base.css — Sistema de diseño
+   Variables (colores, tipografías), reset, tipografía, contenedores
+   y botones. Se carga PRIMERO en todas las páginas.
+   ===================================================================== */
+
+:root {
+    /* Paleta original del sitio */
+    --fondo: #3b1e13;          /* marrón oscuro: fondo general */
+    --fondo-2: #2a140c;        /* versión más profunda para franjas y pie */
+    --texto: #e6c29f;          /* arena clara: texto sobre fondo oscuro */
+    --acento: #f8b400;         /* dorado: botones y detalles */
+    --cafe: #b36b27;
+    --cafe-medio: #6b3d1d;
+    --cafe-oscuro: #371f11;    /* texto sobre fondos claros */
+    --rojo: #9b2f21;
+    --rojo-vivo: #a33d2c;
+    --granate: #7e100c;
+    --crema: #FDE1C6;
+    --crema-claro: #f4d7b3;
+    --arena: #dab38c;
+
+    /* Tipografías (Google Fonts; si no cargan se usan las del sistema) */
+    --fuente-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+    --fuente-texto: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);   /* curva de las animaciones */
+    --radio: 20px;
+    --alto-header: 76px;
+}
+
+/* --- Reset ----------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--alto-header) + 10px);   /* los #anclas no quedan tapados por el header */
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    line-height: 1.6;
+    overflow-x: clip;          /* evita scroll horizontal por las marquesinas */
+}
+
+body.menu-abierto {
+    overflow: hidden;          /* bloquea el scroll con el menú móvil abierto */
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+p {
+    margin: 0;
+}
+
+::selection {
+    background: var(--acento);
+    color: var(--cafe-oscuro);
+}
+
+:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* --- Contenedores y secciones ----------------------------------------- */
+.contenedor {
+    width: min(1200px, 92%);
+    margin-inline: auto;
+}
+
+.seccion {
+    padding-block: clamp(70px, 10vw, 140px);
+}
+
+.seccion-cabecera {
+    max-width: 900px;
+    margin-bottom: clamp(30px, 5vw, 60px);
+}
+
+.seccion-cabecera h2,
+.titulo-seccion {
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    letter-spacing: -0.02em;
+}
+
+.titulo-seccion em,
+.seccion-cabecera h2 em {
+    color: var(--acento);
+    font-style: italic;
+}
+
+/* Texto pequeño en mayúsculas sobre los títulos */
+.sobretitulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: var(--acento);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.sobretitulo::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+}
+
+/* --- Botones ----------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    padding: 0.95em 1.8em;
+    background: none;          /* los <button> traen un fondo gris por defecto */
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font: 700 0.95rem var(--fuente-texto);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease), background-color 0.3s, color 0.3s,
+                border-color 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primario {
+    background: var(--acento);
+    color: var(--cafe-oscuro);
+}
+
+.btn-primario:hover {
+    box-shadow: 0 14px 34px rgba(248, 180, 0, 0.3);
+}
+
+.btn-fantasma {
+    border-color: rgba(230, 194, 159, 0.6);
+    color: var(--texto);
+}
+
+.btn-fantasma:hover {
+    background: var(--texto);
+    border-color: var(--texto);
+    color: var(--fondo);
+}
+
+.btn-oscuro {
+    background: var(--cafe-oscuro);
+    color: var(--crema);
+}
+
+.btn-oscuro:hover {
+    background: var(--rojo);
+}
+
+.btn[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Enlace con flecha que se desplaza al pasar el cursor */
+.link-flecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    color: var(--acento);
+    font-weight: 700;
+}
+
+.link-flecha span {
+    transition: transform 0.3s var(--ease);
+}
+
+.link-flecha:hover span {
+    transform: translateX(6px);
+}
+
+
+/* --- Formularios (reserva, reseñas, login y registro) --------------------- */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo.ancho {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #fff8f0;
+    border: 2px solid rgba(55, 31, 17, 0.2);
+    border-radius: 12px;
+    color: var(--cafe-oscuro);
+    font: 500 1rem var(--fuente-texto);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 4px rgba(155, 47, 33, 0.15);
+}
+
+.campo.con-error input,
+.campo.con-error select,
+.campo.con-error textarea {
+    border-color: var(--granate);
+}
+
+.error-campo {
+    min-height: 1.1em;
+    color: var(--granate);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.formulario .btn {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.aviso-form {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.aviso-form.ok {
+    color: #2c7a3f;
+}
+
+.aviso-form.error {
+    color: var(--granate);
+}

@@ -1,0 +1,290 @@
+/* =====================================================================
+   layout.css — Estructura común a todas las páginas
+   Barra de progreso, encabezado (se oculta al bajar y reaparece al subir),
+   menú (pantalla completa en móvil) y pie de página.
+   ===================================================================== */
+
+/* --- Progreso de lectura (barra superior + porcentaje) ------------------ */
+.progreso-barra {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+    width: 100%;
+    height: 3px;
+    background: var(--acento);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+}
+
+.progreso-pct {
+    position: fixed;
+    left: 20px;
+    bottom: 18px;
+    z-index: 900;
+    padding: 4px 12px;
+    background: rgba(42, 20, 12, 0.75);
+    border: 1px solid rgba(230, 194, 159, 0.25);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+    pointer-events: none;
+}
+
+/* --- Encabezado -------------------------------------------------------- */
+.encabezado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: var(--alto-header);
+    padding-inline: max(4%, 20px);
+    transition: top 0.45s var(--ease);
+}
+
+/* El fondo desenfocado va en un pseudo-elemento: si lo tuviera el propio
+   header, el menú móvil (position: fixed) quedaría atrapado dentro de él. */
+.encabezado::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(42, 20, 12, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(230, 194, 159, 0.12);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.encabezado.fijo::before {
+    opacity: 1;
+}
+
+.encabezado.oculto {
+    top: calc(var(--alto-header) * -1 - 4px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    font-family: var(--fuente-titulo);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.logo img {
+    width: 52px;
+    height: auto;
+}
+
+/* --- Menú -------------------------------------------------------------- */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.menu ul {
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu li a {
+    position: relative;
+    padding: 6px 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Subrayado que crece desde la izquierda */
+.menu li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--acento);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+}
+
+.menu li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Zona de cuenta: "Iniciar sesión" o "Hola, Nombre · Salir" (js/comun.js) */
+.cuenta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-cuenta {
+    padding: 0.6em 1.3em;
+    border: 1.5px solid var(--texto);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-cuenta:hover {
+    background: var(--texto);
+    color: var(--fondo);
+}
+
+.saludo {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.btn-salir {
+    padding: 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid currentColor;
+    color: var(--arena);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* --- Botón hamburguesa (solo en móvil) ------------------------------------ */
+.menu-hamburguesa {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-hamburguesa span {
+    position: absolute;
+    left: 10px;
+    width: 24px;
+    height: 2px;
+    background: var(--texto);
+    transition: transform 0.4s var(--ease), top 0.4s var(--ease);
+}
+
+.menu-hamburguesa span:nth-child(1) { top: 16px; }
+.menu-hamburguesa span:nth-child(2) { top: 22px; width: 16px; }
+.menu-hamburguesa span:nth-child(3) { top: 28px; }
+
+/* Se convierte en una "X" al abrir */
+.menu-hamburguesa.activado span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.menu-hamburguesa.activado span:nth-child(2) { transform: scaleX(0); }
+.menu-hamburguesa.activado span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+@media (max-width: 900px) {
+    .menu-hamburguesa {
+        display: block;
+    }
+
+    /* El menú ocupa toda la pantalla y se abre con un círculo que crece */
+    .menu {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 40px;
+        background: var(--fondo-2);
+        clip-path: circle(0 at calc(100% - 40px) 38px);
+        visibility: hidden;
+        transition: clip-path 0.8s var(--ease), visibility 0.8s;
+    }
+
+    .menu.activo {
+        clip-path: circle(150% at calc(100% - 40px) 38px);
+        visibility: visible;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .menu li a {
+        font-family: var(--fuente-titulo);
+        font-size: 2.2rem;
+    }
+
+    /* Los enlaces suben escalonados al abrir */
+    .menu li,
+    .menu .cuenta {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .menu.activo li,
+    .menu.activo .cuenta {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(var(--i, 0) * 70ms + 250ms);
+    }
+}
+
+/* --- Pie de página ------------------------------------------------------- */
+.pie {
+    padding: clamp(50px, 8vw, 100px) 0 30px;
+    background: var(--fondo-2);
+    overflow: hidden;
+}
+
+.pie-marca {
+    margin-bottom: 40px;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(3rem, 13vw, 11rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
+    color: var(--cafe-medio);
+    white-space: nowrap;
+}
+
+.pie-marca em {
+    color: var(--rojo);
+}
+
+.pie-fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(230, 194, 159, 0.18);
+    font-size: 0.85rem;
+}
+
+.pie nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.pie nav a:hover {
+    color: var(--acento);
+}

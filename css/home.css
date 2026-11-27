@@ -1,0 +1,1029 @@
+/* =====================================================================
+   home.css — Secciones de la página de inicio (index.html)
+   1 Hero · 2 Marquesina de países · 3 Explorador de menú · 4 Cifras
+   5 Objetivo · 6 Plato estrella · 7 Platos del día + modal · 8 Galería
+   9 Reserva · 10 Sede y horario
+   Las tarjetas de plato (.plato-card) están en carta.css.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. HERO
+   --------------------------------------------------------------------- */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    padding: calc(var(--alto-header) + 40px) 0 90px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(179, 107, 39, 0.35), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(155, 47, 33, 0.35), transparent 50%),
+        var(--fondo);
+}
+
+/* Dibujos de comida (fondo.jpg) como textura casi invisible */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/fondo.jpg") center / 320px;
+    opacity: 0.06;
+    mix-blend-mode: luminosity;
+}
+
+/* Video de fondo: js/home.js lo carga solo en pantallas grandes */
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+
+.hero-video.listo {
+    opacity: 0.4;
+}
+
+.hero-velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--fondo) 2%, transparent 55%),
+                linear-gradient(to right, rgba(42, 20, 12, 0.85), transparent 75%);
+}
+
+.hero-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.titulo-hero {
+    margin-bottom: 28px;
+    font-size: clamp(3.4rem, 15vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-transform: lowercase;
+}
+
+.titulo-hero em {
+    color: var(--acento);
+}
+
+.hero-texto {
+    max-width: 520px;
+    margin-bottom: 34px;
+    color: var(--arena);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Dos fotos en arco a la derecha (decorativas) */
+.hero-arcos {
+    position: absolute;
+    right: 6%;
+    bottom: 90px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.arco {
+    overflow: hidden;
+    border: 6px solid var(--crema);
+    border-radius: 999px 999px 24px 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.arco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.arco-1 { width: 210px; height: 310px; }
+.arco-2 { width: 240px; height: 380px; margin-bottom: 50px; }
+
+.hero .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    z-index: 2;
+    translate: -50% 0;
+}
+
+@media (max-width: 1100px) {
+    .hero-arcos {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding-bottom: 110px;
+    }
+
+    .hero .scroll-cue {
+        left: auto;
+        right: 6%;
+        translate: none;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   2. MARQUESINA DE PAÍSES
+   --------------------------------------------------------------------- */
+.franja-paises {
+    padding-block: 22px;
+    background: var(--rojo);
+    color: var(--crema);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    white-space: nowrap;
+    transform: rotate(-1.2deg);
+    margin-block: -14px;
+    position: relative;
+    z-index: 3;
+}
+
+.franja-paises .marquesina-pista span:nth-child(even) {
+    color: var(--acento);
+    font-style: normal;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. EXPLORADOR DE MENÚ (pestañas de países + categorías)
+   --------------------------------------------------------------------- */
+.tabs {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 26px;
+    padding-bottom: 14px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(230, 194, 159, 0.2);
+    scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    flex: none;
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    border-radius: 999px;
+    color: var(--arena);
+    font: 500 1rem var(--fuente-texto);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.tab:hover {
+    color: var(--crema);
+}
+
+.tab[aria-selected="true"] {
+    color: var(--cafe-oscuro);
+    font-weight: 700;
+}
+
+/* Píldora dorada que se desliza hasta la pestaña activa (la mueve el JS) */
+.tab-indicador {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    height: calc(100% - 14px);
+    background: var(--acento);
+    border-radius: 999px;
+    transition: transform 0.5s var(--ease), width 0.5s var(--ease);
+}
+
+.tabs {
+    isolation: isolate;
+}
+
+.panel-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-cabecera h3 {
+    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+    font-style: italic;
+}
+
+/* ---------------------------------------------------------------------
+   4. CIFRAS (contadores animados)
+   --------------------------------------------------------------------- */
+.cifras {
+    padding-block: clamp(50px, 7vw, 90px);
+    background: var(--fondo-2);
+    border-block: 1px solid rgba(230, 194, 159, 0.12);
+}
+
+.cifras-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.cifra strong {
+    display: block;
+    color: var(--acento);
+    font-family: var(--fuente-titulo);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.cifra span {
+    display: block;
+    margin-top: 10px;
+    color: var(--arena);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+    .cifras-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 40px;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   5. OBJETIVO (texto que se enciende palabra por palabra)
+   --------------------------------------------------------------------- */
+.objetivo-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: clamp(30px, 6vw, 90px);
+}
+
+.objetivo-texto {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+    line-height: 1.4;
+}
+
+.objetivo-texto p + p {
+    margin-top: 1.2em;
+    color: var(--arena);
+    font-size: 0.8em;
+}
+
+.objetivo-foto {
+    position: relative;
+    justify-self: center;
+    width: min(340px, 80%);
+    aspect-ratio: 3 / 4;
+}
+
+.objetivo-foto .arco {
+    width: 100%;
+    height: 100%;
+}
+
+/* Sello giratorio decorativo */
+.sello {
+    position: absolute;
+    right: -30px;
+    bottom: 30px;
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    background: var(--acento);
+    border-radius: 50%;
+    color: var(--cafe-oscuro);
+    font-family: var(--fuente-titulo);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.1;
+    text-align: center;
+    animation: girar 18s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 800px) {
+    .objetivo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   6. PLATO ESTRELLA
+   --------------------------------------------------------------------- */
+.estrella-seccion {
+    background: linear-gradient(135deg, var(--rojo), var(--granate));
+    color: var(--crema);
+}
+
+.estrella-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(30px, 6vw, 90px);
+}
+
+.estrella-foto {
+    position: relative;
+    width: min(380px, 85%);
+    justify-self: center;
+}
+
+.estrella-foto img {
+    width: 100%;
+    border: 8px solid var(--crema);
+    border-radius: 28px;
+    box-shadow: 0 40px 70px rgba(0, 0, 0, 0.4);
+    transform: rotate(-3deg);
+    transition: transform 0.6s var(--ease);
+}
+
+.estrella-foto:hover img {
+    transform: rotate(0) scale(1.03);
+}
+
+.estrella-insignia {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 8px 18px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.estrella-insignia .estrella {
+    color: var(--acento);
+    font-size: 1.2rem;
+}
+
+.estrella-texto h2 {
+    margin-bottom: 22px;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.estrella-texto p + p {
+    margin-top: 1em;
+}
+
+.estrella-texto p {
+    max-width: 560px;
+    color: var(--crema-claro);
+    font-size: 1.05rem;
+}
+
+@media (max-width: 800px) {
+    .estrella-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   7. PLATOS DEL DÍA + MODAL
+   --------------------------------------------------------------------- */
+.dia-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.dia-card {
+    padding: 0;
+    overflow: hidden;
+    background: var(--cafe-oscuro);
+    border: 1px solid rgba(230, 194, 159, 0.15);
+    border-radius: var(--radio);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.5s var(--ease), box-shadow 0.5s, border-color 0.3s;
+}
+
+.dia-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--acento);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+}
+
+.dia-card figure {
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    overflow: hidden;
+}
+
+.dia-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+}
+
+.dia-card:hover img {
+    transform: scale(1.08);
+}
+
+.dia-info {
+    padding: 18px 20px 22px;
+}
+
+.dia-info small {
+    color: var(--acento);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.dia-info h3 {
+    margin-block: 6px 8px;
+    font-size: 1.3rem;
+}
+
+.dia-info .puntaje {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1000px) {
+    .dia-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .dia-grid { gap: 12px; }
+    .dia-info { padding: 14px; }
+    .dia-info h3 { font-size: 1.05rem; }
+}
+
+/* Ventana modal: se abre con la clase .abierto (js/home.js) */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(25, 11, 6, 0.85);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+}
+
+.modal.abierto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-contenido {
+    position: relative;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 28px;
+    align-items: center;
+    width: min(680px, 100%);
+    padding: 28px;
+    background: var(--rojo);
+    border: 1px solid rgba(253, 225, 198, 0.3);
+    border-radius: 26px;
+    color: var(--crema);
+    transform: translateY(30px) scale(0.96);
+    transition: transform 0.5s var(--ease);
+}
+
+.modal.abierto .modal-contenido {
+    transform: none;
+}
+
+.modal-contenido img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.modal-tipo {
+    color: var(--acento);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.modal-header {
+    margin-block: 6px 12px;
+    font-size: 2rem;
+}
+
+.cerrar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease);
+}
+
+.cerrar:hover {
+    transform: rotate(90deg);
+}
+
+@media (max-width: 600px) {
+    .modal-contenido {
+        grid-template-columns: 1fr;
+        max-height: 90svh;
+        overflow-y: auto;
+    }
+
+    .modal-contenido img {
+        max-width: 200px;
+        margin-inline: auto;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   8. GALERÍA (dos filas que se mueven en sentidos opuestos)
+   --------------------------------------------------------------------- */
+.galeria-inicio {
+    overflow: hidden;
+}
+
+.galeria-filas {
+    display: grid;
+    gap: 18px;
+    margin-block: 10px 50px;
+}
+
+.galeria-filas img {
+    flex: none;
+    width: clamp(170px, 20vw, 250px);
+    height: clamp(220px, 26vw, 320px);
+    object-fit: cover;
+    border-radius: 18px;
+    transition: transform 0.5s var(--ease), filter 0.4s;
+}
+
+.galeria-filas img:hover {
+    transform: scale(1.04) rotate(-1deg);
+}
+
+.galeria-cta {
+    text-align: center;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. RESERVA DE MESA
+   --------------------------------------------------------------------- */
+.reserva-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+    gap: clamp(30px, 6vw, 80px);
+}
+
+.reserva-lado .arco {
+    width: min(300px, 70%);
+    aspect-ratio: 3 / 4;
+    margin-top: 36px;
+}
+
+.reserva-lado p {
+    max-width: 440px;
+    margin-top: 20px;
+    color: var(--arena);
+}
+
+.formulario {
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--crema);
+    border-radius: 28px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+    color: var(--cafe-oscuro);
+}
+
+.formulario h3 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Confirmación de la reserva */
+.confirmacion {
+    text-align: center;
+}
+
+.confirmacion .check {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: var(--rojo);
+    border-radius: 50%;
+    color: var(--crema);
+    font-size: 1.8rem;
+    animation: aparecer 0.6s var(--ease);
+}
+
+
+.resumen-reserva {
+    margin: 18px 0;
+    padding: 16px;
+    background: #fff8f0;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.resumen-reserva div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(55, 31, 17, 0.2);
+}
+
+.resumen-reserva div:last-child {
+    border: none;
+}
+
+.acciones-confirmacion {
+    display: grid;
+    gap: 10px;
+}
+
+.mis-reservas {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(55, 31, 17, 0.2);
+}
+
+.mis-reservas h4 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.mis-reservas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 0.9rem;
+}
+
+.mis-reservas ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mis-reservas button {
+    padding: 4px 12px;
+    background: none;
+    border: 1px solid var(--granate);
+    border-radius: 999px;
+    color: var(--granate);
+    font: 600 0.8rem var(--fuente-texto);
+    cursor: pointer;
+}
+
+.mis-reservas button:hover {
+    background: var(--granate);
+    color: var(--crema);
+}
+
+@media (max-width: 900px) {
+    .reserva-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-lado .arco {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   10. SEDE Y HORARIO
+   --------------------------------------------------------------------- */
+.sede-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 60px);
+}
+
+.tarjeta-oscura {
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--cafe-oscuro);
+    border: 1px solid rgba(230, 194, 159, 0.15);
+    border-radius: 28px;
+}
+
+.tarjeta-oscura h3 {
+    margin-bottom: 20px;
+    font-size: 1.7rem;
+}
+
+.sede-foto {
+    width: 100%;
+    height: 190px;
+    margin-bottom: 22px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.datos-sede {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.datos-sede small {
+    display: block;
+    color: var(--acento);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.datos-sede a {
+    border-bottom: 1px solid rgba(230, 194, 159, 0.4);
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.datos-sede a:hover {
+    color: var(--acento);
+    border-color: var(--acento);
+}
+
+.nota-sede {
+    margin-top: 22px;
+    color: var(--arena);
+    font-size: 0.9rem;
+}
+
+/* Estado: abierto / cerrado (js/horario.js) */
+.estado-local {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.3);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.estado-local::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background: #8a8a8a;
+    border-radius: 50%;
+}
+
+.estado-local.abierto::before {
+    background: #52d273;
+    box-shadow: 0 0 0 0 rgba(82, 210, 115, 0.7);
+    animation: pulso 2s infinite;
+}
+
+.estado-local.cerrado::before {
+    background: #e0533d;
+}
+
+@keyframes pulso {
+    to { box-shadow: 0 0 0 10px rgba(82, 210, 115, 0); }
+}
+
+.tabla-horario {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tabla-horario li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(230, 194, 159, 0.12);
+    border-radius: 10px;
+}
+
+.tabla-horario li.hoy {
+    background: var(--acento);
+    border-color: transparent;
+    color: var(--cafe-oscuro);
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    .sede-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   11. RESEÑAS
+   --------------------------------------------------------------------- */
+.resenas-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.resumen-puntaje {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.resumen-puntaje strong {
+    font: 700 3.5rem/1 var(--fuente-titulo);
+    color: var(--acento);
+}
+
+.resumen-puntaje small {
+    display: block;
+    color: var(--arena);
+}
+
+.estrellas {
+    color: var(--acento);
+    letter-spacing: 2px;
+}
+
+.resenas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-block: 10px 30px;
+}
+
+.resena-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px;
+    background: var(--crema-claro);
+    border-radius: var(--radio);
+    color: var(--cafe-oscuro);
+    transition: transform 0.4s var(--ease);
+}
+
+.resena-card:hover {
+    transform: translateY(-6px);
+}
+
+.resena-card p {
+    flex: 1;
+}
+
+.resena-autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    background: var(--rojo);
+    border-radius: 50%;
+    color: var(--crema);
+    font-family: var(--fuente-titulo);
+    object-fit: cover;
+}
+
+.resena-card .estrellas {
+    color: var(--rojo);
+}
+
+.resenas-mas {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.formulario-resena {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+/* Selector de estrellas con radios (el orden inverso permite pintar las anteriores) */
+.estrellas-input {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.estrellas-input input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.estrellas-input label {
+    padding: 0 3px;
+    color: rgba(55, 31, 17, 0.25);
+    font-size: 1.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.estrellas-input label:hover,
+.estrellas-input label:hover ~ label,
+.estrellas-input input:checked ~ label {
+    color: var(--acento);
+}
+
+.estrellas-input label:hover {
+    transform: scale(1.2);
+}
+
+.estrellas-input input:focus-visible + label {
+    outline: 3px solid var(--rojo);
+    border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+    .resenas-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .resenas-grid {
+        grid-template-columns: 1fr;
+    }
+}

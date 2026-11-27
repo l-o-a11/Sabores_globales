@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3b1e13">
+    <title>Iniciar sesión · Sabores Globales</title>
+    <link rel="icon" type="image/png" href="../img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+
+    <!-- Marca que JS está disponible: activa las animaciones de animaciones.css -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <!-- Scripts: datos -> utilidades -> menú -> página -> animaciones (siempre al final) -->
+    <script defer src="../js/data/paises.js"></script>
+    <script defer src="../js/data/sitio.js"></script>
+    <script defer src="../js/comun.js"></script>
+    <script defer src="../js/auth.js"></script>
+</head>
+<body class="pagina-auth" data-raiz="../">
+    <div class="login-container">
+        <img class="logo-auth" src="../img/logo-completo.png" alt="Sabores Globales">
+        <h1>Bienvenido</h1>
+        <p class="subtitulo">Entra para reservar más rápido.</p>
+        <form data-auth="login" novalidate>
+            <div class="campo">
+                <label for="a-correo">Correo electrónico</label>
+                <input id="a-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email">
+                <span class="error-campo" role="alert"></span>
+            </div>
+            <div class="campo">
+                <label for="a-clave">Contraseña</label>
+                <input id="a-clave" name="contrasena" type="password" placeholder="••••••" autocomplete="current-password">
+                <span class="error-campo" role="alert"></span>
+            </div>
+            <button class="btn btn-oscuro" type="submit">Ingresar</button>
+            <p class="aviso-form" role="status"></p>
+        </form>
+        <div class="enlaces-auth">
+            <a href="registro.html">¿No tienes cuenta? Regístrate</a>
+            <a href="../index.html">Volver al inicio</a>
+        </div>
+        <p class="nota-demo">Demostración: las cuentas se guardan solo en este navegador.</p>
+    </div>
+</body>
+</html>

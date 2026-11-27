@@ -1,0 +1,91 @@
+/* =====================================================================
+   auth.css — pages/login.html y pages/registro.html
+   Comparten la misma tarjeta. Los campos y mensajes de error usan
+   las clases .campo / .error-campo (mismos estilos que la reserva).
+   ===================================================================== */
+
+.pagina-auth {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 90px 20px 40px;
+    background:
+        radial-gradient(ellipse at 20% 10%, rgba(179, 107, 39, 0.35), transparent 55%),
+        radial-gradient(ellipse at 90% 90%, rgba(155, 47, 33, 0.4), transparent 50%),
+        var(--fondo);
+}
+
+/* Textura de dibujos de comida, casi invisible */
+.pagina-auth::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("../img/fondo.jpg") center / 320px;
+    opacity: 0.05;
+    mix-blend-mode: luminosity;
+    pointer-events: none;
+}
+
+.login-container {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(28px, 5vw, 48px);
+    background: var(--crema);
+    border-radius: 30px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+    color: var(--cafe-oscuro);
+}
+
+.login-container .logo-auth {
+    width: 190px;
+    margin: 0 auto 10px;
+}
+
+.login-container h1 {
+    margin-bottom: 6px;
+    font-size: 2.4rem;
+    text-align: center;
+}
+
+.login-container .subtitulo {
+    margin-bottom: 24px;
+    text-align: center;
+    opacity: 0.75;
+}
+
+.login-container form {
+    display: grid;
+    gap: 14px;
+}
+
+.login-container .btn {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.enlaces-auth {
+    display: grid;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.enlaces-auth a {
+    color: var(--rojo);
+    font-weight: 700;
+}
+
+.enlaces-auth a:hover {
+    text-decoration: underline;
+}
+
+.nota-demo {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(55, 31, 17, 0.25);
+    font-size: 0.78rem;
+    opacity: 0.7;
+    text-align: center;
+}
